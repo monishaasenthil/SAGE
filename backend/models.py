@@ -5,6 +5,7 @@ from database import Base
 
 class User(Base):
     __tablename__ = "users"
+    __table_args__ = {'extend_existing': True}
 
     user_id = Column(Integer, primary_key=True, index=True)
     name = Column(String)
@@ -17,6 +18,7 @@ class User(Base):
 
 class Question(Base):
     __tablename__ = "questions"
+    __table_args__ = {'extend_existing': True}
 
     question_id = Column(Integer, primary_key=True, index=True)
     topic = Column(String)
@@ -31,6 +33,7 @@ class Question(Base):
 
 class UserResponse(Base):
     __tablename__ = "user_responses"
+    __table_args__ = {'extend_existing': True}
 
     response_id = Column(Integer, primary_key=True, index=True)
     user_id = Column(Integer, ForeignKey("users.user_id"))
@@ -45,6 +48,7 @@ class UserResponse(Base):
 
 class NMCIState(Base):
     __tablename__ = "nmci_state"
+    __table_args__ = {'extend_existing': True}
 
     user_id = Column(Integer, primary_key=True)
     topic = Column(String, primary_key=True)
@@ -61,6 +65,7 @@ class NMCIState(Base):
 
 class NMCIHistory(Base):
     __tablename__ = "nmci_history"
+    __table_args__ = {'extend_existing': True}
 
     id = Column(Integer, primary_key=True, index=True)
     user_id = Column(Integer)
@@ -74,6 +79,7 @@ class NMCIHistory(Base):
 
 class Syllabus(Base):
     __tablename__ = "syllabus"
+    __table_args__ = {'extend_existing': True}
 
     id = Column(Integer, primary_key=True, index=True)
     section_id = Column(Integer)
@@ -87,6 +93,7 @@ class Syllabus(Base):
 
 class SubtopicNMCIState(Base):
     __tablename__ = "subtopic_nmci_state"
+    __table_args__ = {'extend_existing': True}
 
     id = Column(Integer, primary_key=True)
     user_id = Column(Integer)
